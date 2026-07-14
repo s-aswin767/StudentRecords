@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Edit Student Data</title>
+    </head>
+    <body>
+        <header>
+            <h1>Student Management System</h1>
+        </header>
+        <main>
+            <h2>Edit Student</h2>
+            <br>
+            <form method="POST">
+                <label for="name">Name of Student</label>
+                <input type="text" id="name" name="name" value="{{ student[1] }}" required>
+                <br>
+                <label for="age">Age of Student</label>
+                <input type="number" id="age" min="1" name="age" value="{{ student[2] }}" required>
+                <br>
+                <h4>Department</h4>
+                <input type="radio" name="department" value="cse" id="csedept" {% if student[3] == "cse" %}checked{% endif %}>
+                <label for="csedept">CSE</label>
+                <br>
+                <input type="radio" name="department" value="ece" id="ecedept" {% if student[3] == "ece" %}checked{% endif %}>
+                <label for="ecedept">ECE</label>
+                <br>
+                <input type="radio" name="department" value="mech" id="mechdept" {% if student[3] == "mech" %}checked{% endif %}>
+                <label for="mechdept">Mechanical</label>
+                <br>
+                <label for="year">Year</label>
+                <input type="number" id="year" min="1" max="4" name="year" value="{{ student[4] }}" required>
+                <br>
+                <label for="mail">Student email</label>
+                <input type="email" id="mail" name="email" value="{{ student[5] }}" required>
+                <br>
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" value="{{ student[6] }}" required>
+                <br>
+                <label for="marks">Marks</label>
+                <input type="number" id="marks" name="marks" value="{{ student[7] }}" min="0" max="100">
+                <br>
+                <label for="attendance">Attendance (%)</label>
+                <input type="number" id="attendance" name="attendance" value="{{ student[8] }}" min="0" max="100">
+                <br>
+                <button type="submit">Save Changes</button>
+                <button type="button" onclick="history.back()">Cancel</button>
+            </form>
+        </main>
+    </body>
+</html>
