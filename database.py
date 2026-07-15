@@ -79,3 +79,11 @@ def st_statistics():
     connection.close()
     return statistics
 
+def st_search(name):
+    connection=connect()
+    cursor=connection.cursor()
+    search="%"+ name +"%"
+    cursor.execute("""select * from students where name like ?""",(search,))
+    students=cursor.fetchall()
+    connection.close()
+    return students

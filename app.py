@@ -1,5 +1,5 @@
 from flask import Flask,request,redirect,render_template
-from database import add_student,get_student,get_all_students,edit_student,delete_student,st_statistics
+from database import add_student,get_student,get_all_students,edit_student,delete_student,st_statistics,st_search
 app=Flask(__name__)
 app.secret_key="strecordskey"
 
@@ -30,8 +30,13 @@ def profile(id):
 
 @app.route("/students",methods=["GET"])
 def show_students():
-    students=get_all_students()
-    return render_template("students.html",students=students)
+    search=request.args.get("stname")
+    if search:
+        students=st_search(search)
+        return render_template("students.html",students=students)
+    else:
+        students=get_all_students()
+        return render_template("students.html",students=students)
 
 @app.route("/edit/<int:id>",methods=["GET","POST"])
 def edit(id):
