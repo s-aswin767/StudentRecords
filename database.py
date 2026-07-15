@@ -62,3 +62,20 @@ def delete_student(id):
     cursor.execute("""delete from students where ID=?""",(id,))
     connection.commit()
     connection.close()
+
+def st_statistics():
+    connection=connect()
+    cursor=connection.cursor()
+    cursor.execute("""
+        SELECT
+            COUNT(*),
+            AVG(marks),
+            MAX(marks),
+            MIN(marks),
+            AVG(attendance)
+        FROM students
+    """)
+    statistics = cursor.fetchone()
+    connection.close()
+    return statistics
+

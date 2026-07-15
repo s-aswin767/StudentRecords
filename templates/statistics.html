@@ -11,21 +11,39 @@
         <main>
             <h2>Statistics</h2>
             <br>
-            <p><strong>Total Students:</strong></p>
-            <p>0</p>
-            <br>
-            <p><strong>Average Marks:</strong></p>
-            <p>0</p>
-            <br>
-            <p><strong>Highest Marks:</strong></p>
-            <p>0</p>
-            <br>
-            <p><strong>Lowest Marks:</strong></p>
-            <p>0</p>
-            <br>
-            <p><strong>Average Attendance:</strong></p>
-            <p>0%</p>
-            <br>
+            {% if statistics %}
+                <p><strong>Total Students:</strong></p>
+                <p>{{ statistics[0] }}</p>
+                <br>
+                <p><strong>Average Marks:</strong></p>
+                <p>{{ statistics[1] }}</p>
+                <br>
+                <p><strong>Highest Marks:</strong></p>
+                <p>{{ statistics[2] }}</p>
+                <br>
+                <p><strong>Lowest Marks:</strong></p>
+                <p>{{ statistics[3] }}</p>
+                <br>
+                <p><strong>Average Attendance:</strong></p>
+                <p>{{ statistics[4] }}</p>
+                <br>
+            {% else %}
+                <p><strong>Total Students:</strong></p>
+                <p>0</p>
+                <br>
+                <p><strong>Average Marks:</strong></p>
+                <p>0</p>
+                <br>
+                <p><strong>Highest Marks:</strong></p>
+                <p>0</p>
+                <br>
+                <p><strong>Lowest Marks:</strong></p>
+                <p>0</p>
+                <br>
+                <p><strong>Average Attendance:</strong></p>
+                <p>0%</p>
+                <br>
+            {% endif %}
         </main>
         <footer>
             <button type="button" onclick="history.back()">Back</button>

@@ -1,5 +1,5 @@
 from flask import Flask,request,redirect,render_template
-from database import add_student,get_student,get_all_students,edit_student,delete_student
+from database import add_student,get_student,get_all_students,edit_student,delete_student,st_statistics
 app=Flask(__name__)
 app.secret_key="strecordskey"
 
@@ -55,6 +55,10 @@ def delete(id):
     delete_student(id)
     return redirect("/students")
 
+@app.route("/statistics",methods=["GET","POST"])
+def statistic():
+    statistics=st_statistics()
+    return render_template("statistics.html",statistics=statistics)
 
 if __name__=="__main__":
     app.run(debug=True)
